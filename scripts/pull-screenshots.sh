@@ -54,6 +54,7 @@ FILES=(
   17-performance-revenue.webp
   18-performance-top-sellers.webp
   19-reservations.webp
+  20-public-page.webp
 )
 
 if [ "${1:-}" = "--generate" ]; then
