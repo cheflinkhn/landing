@@ -5,7 +5,6 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import Ticket from '../../components/Ticket.astro';
 import StreetScene from '../../components/StreetScene.astro';
-import TableTent from '../../components/TableTent.astro';
 import AppFrame from '../../components/AppFrame.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
 import HeroVideo from '../../components/HeroVideo.astro';
@@ -16,20 +15,21 @@ const softwareSchema = {
   name: APP_NAME,
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
-  description: 'Restaurant operating system: QR or waiter ordering, real-time kitchen display, table tabs, invoicing, inventory and reports in a single dashboard.',
+  description: 'Restaurant operating system: orders, real-time kitchen display, table tabs, invoicing and reports in a single dashboard, with optional modules to add when they are needed.',
   url: 'https://cheflink.io/en/',
 };
 
 const faq = [
-  ['Do guests have to download an app?', `No. They scan the table's QR code and ${APP_NAME} opens in the browser. From there they can browse the menu, place orders, and everything is linked to that table's tab.`],
-  ['Do guests always have to order by scanning the QR code?', `No. Your servers can take and enter orders themselves in ${APP_NAME}, as they always have. Every tab and order, whether it came from the QR or from a server, follows the same flow: it reaches the kitchen, lands on the table's tab, and is charged the same way.`],
-  [`Can I use ${APP_NAME} across several locations?`, 'Yes. You can run all your locations under one account, and each additional venue is added to your subscription for an extra cost.'],
-  ['Can each venue have a different menu?', 'Yes. You keep one main catalog with all your dishes, and each venue builds its own menu from it: it picks what it offers, with its own prices and availability, without re-entering anything.'],
   [`Does ${APP_NAME} replace my POS?`, `You can run ${APP_NAME} alongside your current point-of-sale system, or connect a digital payments provider to charge guests directly from the system.`],
   ['Do I need specific hardware?', `No. Everyone on your staff can use ${APP_NAME} from any device: computers, tablets and smartphones.`],
-  ['Can orders print in the kitchen automatically?', `Yes. If your kitchen works from paper, chits print by themselves on the kitchen printer the moment an order is sent, whether it came from the QR or from a server, with no one tapping print. It works with a receipt printer connected to your venue's network. You can also print chits by hand from the browser, on any printer.`],
-  [`Does ${APP_NAME} provide a delivery service?`, `No. Your business runs its own physical delivery operation. ${APP_NAME} provides the technology that connects you with your customers so they can place delivery orders online.`],
+  ['What does the base include, and what are the modules?', 'The base subscription has everything a restaurant needs to run service, take payment, invoice and close the day: floor view, table tabs, orders taken by your staff, kitchen display, invoicing, closures and reports. The add-on modules (QR ordering, online ordering and delivery, reservations, inventory and CRM) are optional: you add only the ones you use, when you need them.'],
+  ['Can orders print in the kitchen automatically?', `Yes. If your kitchen works from paper, chits print by themselves on the kitchen printer the moment an order is sent, with no one tapping print. It works with a receipt printer connected to your venue's network. You can also print chits by hand from the browser, on any printer.`],
+  [`Can I use ${APP_NAME} across several locations?`, 'Yes. You can run all your locations under one account, and each additional venue is added to your subscription for an extra cost.'],
+  ['Can each venue have a different menu?', 'Yes. You keep one main catalog with all your dishes, and each venue builds its own menu from it: it picks what it offers, with its own prices and availability, without re-entering anything.'],
   ['Do I need an internet connection?', `Yes. ${APP_NAME} runs in the browser and keeps your floor, kitchen and back office in sync in real time, so every device needs to be online. Any regular Wi-Fi or mobile data connection works, with no special network setup.`],
+  ['Do my guests have to order with a QR code?', `No. Your servers take and enter orders in ${APP_NAME}, as they always have. QR ordering is an optional module: if you add it, orders from the QR and from a server follow the same flow: they reach the kitchen, land on the table's tab, and are charged the same way.`],
+  ['With QR ordering, do guests have to download an app?', `No. They scan the table's QR code and ${APP_NAME} opens in the browser. From there they can browse the menu, place orders, and everything is linked to that table's tab.`],
+  [`Does ${APP_NAME} provide a delivery service?`, `No. Your business runs its own physical delivery operation. With the online ordering module, ${APP_NAME} provides the technology that connects you with your customers so they can place delivery orders.`],
 ];
 
 const faqSchema = {
@@ -39,34 +39,68 @@ const faqSchema = {
 };
 
 // The features as three pillars: the three places in a restaurant that have to
-// talk to each other. QR ordering is one line under Floor, not the headline.
+// talk to each other. Only what the base subscription includes goes here; the
+// add-on modules have their own section below.
 const pillars = [
   { name: 'Floor', where: 'Where guests are served', items: [
-    ['QR or waiter ordering', 'Guests order from their phone with no app, or your team takes it on theirs.'],
-    ['Table tabs and payments', 'Discounts, service charges, and payment from the phone or at the register.'],
+    ['Orders taken by your team', 'Your servers enter each order on the table\'s tab, from a phone, a tablet or a computer.'],
+    ['Table tabs and payments', 'Discounts, taxes, service charge and tips, and payment at the register or with a digital payment.'],
     ['Floor view', 'Which table is waiting for what, and for how long, at a glance.'],
-    ['Online reservations', 'Guests book from your page and the floor already knows who is coming.'],
-    ['Delivery orders', 'From your own menu, with the guest\'s location and courier tracking.'],
   ] },
   { name: 'Kitchen', where: 'Where food gets made', items: [
     ['Kitchen Display System', 'Every ticket with its status, in real time, on any screen.'],
-    ['Automatic kitchen printing', 'For kitchens that work from paper: chits print by themselves on the kitchen printer the moment an order is sent, from the QR or a server, and a cancelled dish prints its own slip.'],
-    ['Inventory', 'Live stock, low-level alerts, and a menu that matches what you have.'],
-    ['Recipes', 'The ingredients behind each dish, so every sale deducts stock and shows the real cost and margin of each item.'],
+    ['Automatic kitchen printing', 'For kitchens that work from paper: chits print by themselves on the kitchen printer the moment an order is sent, and a cancelled dish prints its own slip.'],
+    ['Menu management', 'One catalog with all your dishes, and each venue builds its menu from it, with its own prices and availability.'],
     ['Modifier groups', 'Sizes, extras and choices for each dish, required or optional, each with its own price, and the kitchen sees them on the ticket.'],
-    ['Waste', 'Log what is lost or thrown out, with a reason and its cost, and it comes off the stock on the spot.'],
-    ['Warehouses', 'Receive supplier deliveries into a central store and track what each one holds.'],
-    ['Kitchen requisitions', 'The kitchen asks a warehouse for ingredients, a manager approves and dispatches, and stock moves when the kitchen confirms what arrived.'],
   ] },
   { name: 'Back office', where: 'Where the business runs', items: [
     ['Invoicing', 'Tax-compliant invoices and receipts with taxes and service already applied.'],
     ['Closures and reports', 'X and Z reports, sales, best sellers, peak hours and per-table performance.'],
     ['Staff and permissions', 'Roles for who takes orders, edits the menu or closes tabs.'],
     ['Multiple venues', 'All your locations under one account.'],
-    ['Public page', 'Your restaurant\'s own page for your social profiles, your map listing and search engines: photos, hours, directions and the menu to read. It leads guests on to online ordering and reservations when you have them.'],
-    ['Built-in CRM', 'Every guest from loyalty, reservations and online orders in one customer database, with their visits and spend. Loyalty points are recorded at every visit, guests review their visit after paying, and campaigns email offers to regulars who stopped coming.'],
+    ['Public page', 'Your restaurant\'s own page for your social profiles, your map listing and search engines: photos, hours, directions and the menu to read.'],
   ] },
 ];
+
+// The add-on modules: each one is an optional area of the product that sits on
+// top of the base. No prices. The first four are shown with what the guest
+// sees on their phone; inventory, with its dashboard view.
+const guestModules = [
+  { where: 'At the table', name: 'QR ordering', file: '06-consumer-menu.webp', height: 2532, demo: true,
+    alt: 'Cheflink digital menu opened from a table\'s QR code',
+    body: 'Guests scan the code on the table and order from their phone, with no app and no sign-up. The order lands in the same kitchen and on the same tab as a server\'s.',
+    items: ['Digital menu with photos, extras and notes', 'Each dish\'s status, live', 'Tab and payment from the phone'] },
+  { where: 'Takeaway and delivery', name: 'Online ordering', file: '12-consumer-delivery.webp', height: 5277,
+    alt: 'Tracking a delivery order in Cheflink, with the rider on the map',
+    body: 'Guests order from a link of your own, to pick up or to have it delivered. Your business does the delivery and the order reaches the kitchen like any other.',
+    items: ['Orders from your own menu', 'The guest\'s location on the map', 'Courier tracking'] },
+  { where: 'Before the visit', name: 'Reservations', file: '10-table-reservation.webp', height: 3456,
+    alt: 'Booking a table online in Cheflink: party size, date and available times',
+    body: 'Guests book a table online from your page, and the floor already knows who is coming.',
+    items: ['Day, time and party size', 'Each booking with its table and status', 'Reserved tables in plain view on the floor'] },
+];
+// The back-office modules, each with its screenshot in a window.
+const officeModules = [{
+  where: 'In the storeroom and the kitchen', name: 'Inventory', file: '05-backoffice-inventory.webp',
+  alt: 'Inventory management in Cheflink',
+  body: 'Live stock, low-level alerts, and a menu that matches what you have.',
+  items: [
+    ['Recipes and costing', 'The ingredients behind each dish, so every sale deducts stock and shows the real cost and margin of each item.'],
+    ['Waste', 'Log what is lost or thrown out, with a reason and its cost, and it comes off the stock on the spot.'],
+    ['Warehouses', 'Receive supplier deliveries into a central store and track what each one holds.'],
+    ['Kitchen requisitions', 'The kitchen asks a warehouse for ingredients, a manager approves and dispatches, and stock moves when the kitchen confirms what arrived.'],
+  ],
+}, {
+  where: 'After the visit', name: 'CRM', file: '21-customer-profile.webp',
+  alt: 'A customer profile in Cheflink: visits, spend, favorite dishes and loyalty points',
+  body: 'Every guest from loyalty, reservations and online orders in one customer database, with their visits and spend.',
+  items: [
+    ['Customer profiles', 'Their visits, what they have spent, the dishes they order most, their birthday and your team\'s notes.'],
+    ['Loyalty program', 'Guests earn points at every visit and redeem them as a discount on their tab.'],
+    ['Campaigns', 'Emails to regulars who stopped coming, to new guests or to your best customers, with an offer if you want one.'],
+    ['Reviews', 'Guests rate their visit after paying, and each rating is kept on their profile.'],
+  ],
+}];
 
 const panelTabs = [
   { id: 'kpis', label: 'KPIs' },
@@ -85,7 +119,7 @@ const defaultTab = 'kitchen';
 // App screenshots captured in this page's language (scripts/pull-screenshots.sh).
 const shots = '/assets/img/screenshots/en';
 
-// Live demo venue table — every scan opens its own isolated tab.
+// Live demo venue table (QR ordering module): every scan opens its own isolated tab.
 const demoMenuUrl = 'https://app.cheflink.io/t/757_iu-h/';
 
 const eyebrow = 'font-mono text-xs font-medium uppercase tracking-[0.14em]';
@@ -97,7 +131,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
 <BaseLayout
   lang="en"
   title={`${APP_NAME} - The Restaurant Operating System`}
-  description={`${APP_NAME} is the restaurant operating system: QR or waiter orders, real-time kitchen screens, tabs, invoicing, inventory and reports in one dashboard.`}
+  description={`${APP_NAME} is the restaurant operating system: orders, real-time kitchen screens, tabs, invoicing and reports in one dashboard, with optional modules you add when you need them.`}
   canonicalPath="/en/"
 >
   <Fragment slot="head">
@@ -118,14 +152,14 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
               Your whole restaurant, <em class="text-brand-700">in one system.</em>
             </h1>
             <p class="mt-6 max-w-[34em] text-lg leading-[1.6] text-sand-600">
-              {APP_NAME} connects your floor, kitchen and back office in one real-time dashboard: QR or waiter orders, reservations, kitchen screens, tabs, invoicing, inventory and reports, with no loose tools and nothing typed twice.
+              {APP_NAME} connects your floor, kitchen and back office in one real-time dashboard: orders, kitchen screens, tabs, invoicing and reports, with no loose tools and nothing typed twice.
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a href="/en/demo/" class={btnPrimary}>Book a demo</a>
-              <a href="#try-demo" class={`${btnLink} text-ink`}>Try it yourself</a>
+              <a href="#screenshots" class={`${btnLink} text-ink`}>See the dashboard</a>
             </div>
             <div class="mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-sand-300 pt-5 text-sm text-sand-600">
-              <span>No app for your guests</span>
+              <span>Runs on any device</span>
               <span>Works alongside your POS</span>
             </div>
           </div>
@@ -153,7 +187,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
             {[
               ['No new hardware', 'Runs on the phones and screens you already have.'],
               ['Works alongside your POS', 'Use it next to your current point of sale, or charge straight from the system.'],
-              ['Live in a day', 'Build your menu, print the codes, start taking orders.'],
+              ['Live in a day', 'Build your menu, set up your tables, start taking orders.'],
               ['Built for service', 'Designed around how busy floors actually run.'],
             ].map(([title, body]) => (
               <div class="flex flex-col gap-1.5">
@@ -173,12 +207,17 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
 
             <div class="relative flex flex-col gap-7">
               <div class="flex h-[300px] items-center pl-4 md:h-[330px]">
-                <TableTent lang="en" table="7" qr="/assets/img/landing_qr.png" />
+                <AppFrame variant="tablet" tilt={-3} class="w-full max-w-[300px]">
+                  {/* The floor plan alone: the full floor-view capture, cropped to its table map. */}
+                  <div class="aspect-[3/2] overflow-hidden">
+                    <img src={`${shots}/02-kds-floor.webp`} alt="Floor plan in Cheflink, with the occupied tables highlighted" width="2560" height="1600" loading="lazy" class="max-w-none" style="width: 191.6%; margin: -47.2% 0 0 -69.9%" />
+                  </div>
+                </AppFrame>
               </div>
               <div class="flex max-w-[350px] flex-col gap-2">
                 <span class="font-display text-2xl italic text-brand-700">1. The table</span>
-                <h3 class="text-[19px] font-semibold">Guests order however they like</h3>
-                <p class="text-[15px] leading-6 text-sand-600">They scan the table's QR and order from their phone, or the waiter takes it on theirs. Reservations land on the same floor plan.</p>
+                <h3 class="text-[19px] font-semibold">Your team takes the order</h3>
+                <p class="text-[15px] leading-6 text-sand-600">The server opens the table's tab and enters each dish on a phone or a tablet, with its extras and notes.</p>
               </div>
             </div>
 
@@ -189,7 +228,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
               <div class="flex max-w-[350px] flex-col gap-2">
                 <span class="font-display text-2xl italic text-brand-700">2. The ticket</span>
                 <h3 class="text-[19px] font-semibold">The kitchen sees it instantly</h3>
-                <p class="text-[15px] leading-6 text-sand-600">Every dish shows up on the kitchen screen with its status, and inventory counts itself down.</p>
+                <p class="text-[15px] leading-6 text-sand-600">Every dish shows up on the kitchen screen with its status, and the chit prints by itself if your kitchen works from paper.</p>
               </div>
             </div>
 
@@ -200,7 +239,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
               <div class="flex max-w-[350px] flex-col gap-2">
                 <span class="font-display text-2xl italic text-brand-700">3. The check</span>
                 <h3 class="text-[19px] font-semibold">Get paid, invoice, close the day</h3>
-                <p class="text-[15px] leading-6 text-sand-600">The tab is paid from the table or at the register, goes out with an invoice, and sales and reports are ready without typing anything.</p>
+                <p class="text-[15px] leading-6 text-sand-600">The tab is charged with taxes, service and tips already worked out, goes out with an invoice, and sales and reports are ready without typing anything.</p>
               </div>
             </div>
           </div>
@@ -214,7 +253,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
             <span class={`${eyebrow} text-brand-700`}>Features</span>
             <h2 class={h2}>Everything you need in <em>one place</em></h2>
             <p class="mt-2 text-[17px] leading-7 text-sand-600">
-              A restaurant is three places that have to talk to each other: the floor, the kitchen and the office. {APP_NAME} connects them in one system, and QR ordering is just one of the doors in.
+              A restaurant is three places that have to talk to each other: the floor, the kitchen and the office. {APP_NAME} connects them in one system, and all of this is included from day one.
             </p>
           </div>
 
@@ -236,7 +275,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
                 </div>
               ))}
             </div>
-            <div class="mt-6 border-t border-ink pt-4 font-display text-base italic text-sand-600">All served from a single dashboard.</div>
+            <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink pt-4"><span class="font-display text-base italic text-sand-600">All served from a single dashboard.</span><a href="#modules" class="text-sm font-semibold text-brand-700 underline decoration-[1.5px] underline-offset-4 hover:text-brand-800">See the add-on modules</a></div>
           </div>
         </div>
       </section>
@@ -287,53 +326,70 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
         </div>
 
         <div class="absolute bottom-16 right-[max(1rem,calc((100vw-80rem)/2+2rem))] hidden w-[250px] xl:block">
-          <div class="mb-3 ml-8 -rotate-3 font-hand text-[22px] leading-none text-sand-700" aria-hidden="true">What your guests see<svg class="ml-10 mt-1 h-[58px] w-[40px]" viewBox="0 0 40 58" fill="none"><path d="M6 3c16 8 22 24 18 48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 41l10 11 9-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <PhoneFrame tilt={3}><img src={`${shots}/09-consumer-paid-tab.webp`} alt="A tab paid from the guest's phone" width="1170" height="2532" loading="lazy" /></PhoneFrame>
+          <div class="mb-3 ml-8 -rotate-3 font-hand text-[22px] leading-none text-sand-700" aria-hidden="true">Your public page<svg class="ml-10 mt-1 h-[58px] w-[40px]" viewBox="0 0 40 58" fill="none"><path d="M6 3c16 8 22 24 18 48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 41l10 11 9-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <PhoneFrame tilt={3}><img src={`${shots}/20-public-page.webp`} alt="A restaurant's public page in Cheflink: photos, hours and a way into the menu" width="1170" height="5706" loading="lazy" /></PhoneFrame>
         </div>
       </section>
 
-      <!-- THE GUEST EXPERIENCE -->
-      <section id="consumer-view" class="scroll-mt-24 bg-cream" data-tone="cream">
+      <!-- ADD-ON MODULES: what sits on top of the base, with no prices -->
+      <section id="modules" class="scroll-mt-24 bg-cream" data-tone="cream">
         <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div class="max-w-2xl">
-            <span class={`${eyebrow} text-brand-700`}>The guest experience</span>
-            <h2 class={`mt-4 ${h2}`}>What your <em>guests see</em></h2>
+            <span class={`${eyebrow} text-brand-700`}>Add-on modules</span>
+            <h2 class={`mt-4 ${h2}`}>Add only <em>what you use</em></h2>
             <p class="mt-4 text-lg leading-8 text-sand-600">
-              No downloads, no accounts. They scan the table's QR and within seconds they're browsing your menu, placing their order, and tracking its status, all from their phone's browser.
+              The base covers a full service. Each module is one more area of the product, optional, that switches on over the same system when your restaurant needs it.
             </p>
           </div>
 
-          <div class="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
-            {[
-              ['Public page', 'Find you, check your hours and open the menu.', '20-public-page.webp', 5706],
-              ['Digital menu', 'Order by scanning the table\'s QR or online, from the same menu.', '06-consumer-menu.webp', 2532],
-              ['Delivery', 'Order from your menu and follow the rider.', '12-consumer-delivery.webp', 5277],
-              ['Reservations', 'Pick a day, time and party size online.', '10-table-reservation.webp', 3456],
-            ].map(([label, caption, file, height]) => (
-              <figure class="m-0 flex flex-col items-center gap-4">
-                <PhoneFrame class="w-full max-w-[250px]"><img src={`${shots}/${file}`} alt={`${label}: ${caption}`} width="1170" height={height} loading="lazy" /></PhoneFrame>
-                <figcaption class="text-center">
-                  <span class="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink">{label}</span>
-                  <span class="mt-1 block text-sm text-sand-600">{caption}</span>
-                </figcaption>
-              </figure>
+          <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3 lg:gap-x-12">
+            {guestModules.map((m) => (
+              <article class="flex flex-col">
+                <PhoneFrame class="w-full max-w-[200px] sm:max-w-[230px]"><img src={`${shots}/${m.file}`} alt={m.alt} width="1170" height={m.height} loading="lazy" /></PhoneFrame>
+                <span class={`mt-8 ${eyebrow} text-sand-600`}>{m.where}</span>
+                <h3 class="mt-2 font-display text-[28px] font-normal leading-none tracking-[-0.02em]">{m.name}</h3>
+                <p class="mt-3 text-[15px] leading-6 text-sand-600">{m.body}</p>
+                <ul class="mt-4 flex flex-col">
+                  {m.items.map((item) => <li class="border-t border-sand-200 py-2.5 text-sm leading-5">{item}</li>)}
+                </ul>
+                {m.demo && (
+                  <div class="flex items-center gap-3.5 border-t border-sand-200 pt-4">
+                    <a href={demoMenuUrl} target="_blank" rel="noopener" class="hidden shrink-0 border border-sand-300 bg-white p-1 lg:block"><img src="/assets/img/demo_table_qr.svg" alt="QR code of the demo table" width="76" height="76" class="h-[76px] w-[76px]" loading="lazy" /></a>
+                    <p class="text-sm leading-5 text-sand-600">
+                      <a href={demoMenuUrl} target="_blank" rel="noopener" class="font-semibold text-brand-700 underline decoration-[1.5px] underline-offset-4 hover:text-brand-800">Open the demo table</a>
+                      <span class="mt-1 hidden lg:block">or scan the code with your phone.</span>
+                    </p>
+                  </div>
+                )}
+              </article>
             ))}
           </div>
-        </div>
 
-        <!-- TRY THE GUEST EXPERIENCE: a placemat on the tablecloth -->
-        <div id="try-demo" class="gingham scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div class="mx-auto flex max-w-[1040px] flex-col items-center gap-10 border border-sand-300 bg-paper px-6 py-10 shadow-[0_24px_40px_-28px_rgba(28,23,20,0.45)] sm:px-10 md:flex-row md:gap-16 md:px-20 md:py-14">
-            <TableTent lang="en" title="Demo table" qr="/assets/img/demo_table_qr.svg" size="md" href={demoMenuUrl} class="shrink-0" />
-            <div class="flex flex-col items-start gap-3.5">
-              <span class={`${eyebrow} text-brand-700`}>Try it yourself</span>
-              <h3 class="font-display text-[2.1rem] font-normal leading-[1.08] tracking-[-0.02em] sm:text-[2.5rem]">Scan and order like a real guest</h3>
-              <p class="max-w-[34em] text-base leading-relaxed text-sand-600">Point your phone's camera at the code to open our live demo menu, on a real table. No app, no sign-up.</p>
-              <div class="mt-2 flex flex-wrap items-center gap-5">
-                <a href={demoMenuUrl} target="_blank" rel="noopener" class="inline-flex h-12 items-center rounded-full bg-brand-700 px-6 text-[15px] font-semibold text-white shadow-[0_3px_0_#7C2D12] transition-colors hover:bg-brand-800">Open the live demo</a>
-                <span class="text-sm text-sand-600">Best from your phone</span>
+          {/* Text and window swap sides from one module to the next. */}
+          {officeModules.map((m, i) => (
+            <article class={`${i ? 'mt-14' : 'mt-16'} grid gap-10 border-t border-sand-300 pt-14 lg:grid-cols-12 lg:gap-6`}>
+              <div class={`flex flex-col lg:col-span-5 ${i % 2 ? 'lg:order-last lg:pl-8' : 'lg:pr-8'}`}>
+                <span class={`${eyebrow} text-sand-600`}>{m.where}</span>
+                <h3 class="mt-2 font-display text-[28px] font-normal leading-none tracking-[-0.02em]">{m.name}</h3>
+                <p class="mt-3 text-[15px] leading-6 text-sand-600">{m.body}</p>
+                <ul class="mt-4 flex flex-col">
+                  {m.items.map(([title, body]) => (
+                    <li class="border-t border-sand-200 py-3.5">
+                      <span class="block text-[15px] font-semibold">{title}</span>
+                      <span class="mt-1 block text-sm leading-6 text-sand-600">{body}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+              <div class="lg:col-span-7">
+                <AppFrame variant="window"><img src={`${shots}/${m.file}`} alt={m.alt} width="2560" height="1600" loading="lazy" /></AppFrame>
+              </div>
+            </article>
+          ))}
+
+          <div class="mt-14 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink pt-4">
+            <span class="font-display text-base italic text-sand-600">Each module sits on top of the base, when you need it.</span>
+            <a href="/en/demo/" class="text-sm font-semibold text-brand-700 underline decoration-[1.5px] underline-offset-4 hover:text-brand-800">Book a demo and we'll see which ones fit</a>
           </div>
         </div>
       </section>
@@ -387,11 +443,11 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
       <!-- CTA -->
       <section class="bg-brand-100 text-ink" data-tone="apricot">
         <div class="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-          <h2 class="max-w-[14em] font-display text-[2.6rem] font-normal leading-[1.03] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">Ready for every table to <em class="text-brand-700">serve itself?</em></h2>
-          <p class="mt-6 max-w-[34em] text-lg leading-[1.6] text-sand-600">Book a quick demo and we'll show you around, or try the live demo menu right now.</p>
+          <h2 class="max-w-[14em] font-display text-[2.6rem] font-normal leading-[1.03] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">Ready for your whole restaurant <em class="text-brand-700">to work as one?</em></h2>
+          <p class="mt-6 max-w-[34em] text-lg leading-[1.6] text-sand-600">Book a quick demo and we'll show it to you running, from the first ticket to the day's close.</p>
           <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 pb-20 lg:pb-24">
             <a href="/en/demo/" class={btnPrimary}>Book a demo</a>
-            <a href={demoMenuUrl} target="_blank" rel="noopener" class={`${btnLink} text-ink`}>Try it yourself</a>
+            <a href="/en/contact/" class={`${btnLink} text-ink`}>Write to us</a>
           </div>
         </div>
       </section>

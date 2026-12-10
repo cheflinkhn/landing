@@ -1,6 +1,6 @@
 # Cheflink
 
-> Cheflink is a restaurant operating system: one real-time dashboard for the floor, the kitchen and the back office. Guests can order from a QR code at their table (no app or account required) or through a waiter; the kitchen sees every ticket on a display; tabs, invoicing, inventory, reservations, delivery, loyalty, staff permissions and reports all run on the same records.
+> Cheflink is a restaurant operating system: one real-time dashboard for the floor, the kitchen and the back office. Staff take orders on any device, the kitchen sees every ticket on a display, and tabs, payments, invoicing, closures and reports all run on the same records. Optional add-on modules extend it with QR ordering at the table, online ordering and delivery, reservations, inventory and a CRM.
 
 ## Key pages
 
@@ -15,13 +15,21 @@
 
 ## Product summary
 
-Cheflink covers a full service flow:
+The base product covers a full service flow:
 
-1. Guests order however they like: they scan the table's QR code and the menu opens in their browser (no download, no sign-up), or a waiter takes the order. Online reservations land on the same floor plan.
-2. Orders arrive instantly on the Kitchen Display System. Kitchen staff and servers see every ticket and its status in real time; inventory is drawn down automatically.
-3. Orders are grouped into table tabs. Staff apply discounts and service charges, take payment from the phone or at the register, issue a tax-compliant invoice, and sales reports and closures are ready without re-typing anything.
+1. A server opens the table's tab and enters the order on a phone, tablet or computer, with each dish's modifiers and notes.
+2. Orders arrive instantly on the Kitchen Display System. Kitchen staff and servers see every ticket and its status in real time, and chits can print by themselves on the kitchen printer.
+3. Orders are grouped into table tabs. Staff apply discounts, taxes, service charges and tips, take payment, issue a tax-compliant invoice, and sales reports and closures are ready without re-typing anything.
 
-**Key features:** Floor: QR or waiter ordering, table tabs and digital payments, online reservations, delivery orders from the venue's own menu. Kitchen: Kitchen Display System (KDS), automatic kitchen chit printing (chits print by themselves on the venue's network receipt printer when an order is sent; cancelled items print a cancellation slip), floor view, inventory with low-stock alerts, waste (merma) records with reason and cost, warehouses that receive supplier deliveries, kitchen requisitions (the kitchen requests ingredients from a warehouse, a manager approves and dispatches, and stock moves when the kitchen confirms receipt). Back office: invoicing, closures and sales reports, staff roles and permissions, multiple venues per account, a public page for the business (each venue's photos, opening hours, map and phone, plus its menu to read without ordering; listed for search engines, and linking to online ordering and reservations when the business has those modules), a built-in CRM (one customer database fed by loyalty, reservations and online orders with each guest's visits and spend; loyalty program with points recorded at every visit; guest reviews after paying; email campaigns to customer segments, such as lapsed regulars, with offers redeemed on their tab), localized currency and tax configuration.
+**Included in the base:** Floor: orders taken by staff, table tabs and payments, floor view. Kitchen: Kitchen Display System (KDS), automatic kitchen chit printing (chits print by themselves on the venue's network receipt printer when an order is sent; cancelled items print a cancellation slip), menu management from one main catalog with per-venue prices and availability, modifier groups. Back office: invoicing, closures and sales reports, staff roles and permissions, multiple venues per account, a public page for the business (each venue's photos, opening hours, map and phone, plus its menu to read without ordering; listed for search engines, and linking to online ordering and reservations when the business has those modules), localized currency and tax configuration.
+
+**Add-on modules (optional):**
+
+- **QR ordering:** guests scan the table's QR code and the menu opens in their browser (no download, no sign-up); they order, follow each dish's status and pay from their phone. QR orders reach the same kitchen and the same table tab as orders taken by a server.
+- **Online ordering and delivery:** takeaway and delivery orders from the venue's own menu and link, with the customer's location and courier tracking. The venue runs its own delivery operation.
+- **Reservations:** guests book a table online; bookings land on the same floor plan.
+- **Inventory:** live stock with low-stock alerts, recipes that draw stock down on every sale and show each item's cost and margin, waste (merma) records with reason and cost, warehouses that receive supplier deliveries, kitchen requisitions (the kitchen requests ingredients from a warehouse, a manager approves and dispatches, and stock moves when the kitchen confirms receipt).
+- **CRM:** one customer database fed by loyalty, reservations and online orders with each guest's visits and spend; loyalty program with points recorded at every visit; guest reviews after paying; email campaigns to customer segments, such as lapsed regulars, with offers redeemed on their tab.
 
 ## Pricing
 

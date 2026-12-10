@@ -56,7 +56,7 @@ shown; where one column is blank, the value is shared.
 | `--color-bg-dawn` | Landing hero ground (a shade warmer than cream: the sky behind the street scene) | `#FFF3E6` (dawn) | — |
 | `--color-bg-sand` | Landing alternate section ground (how it works, FAQ) | `#F4EEE6` (sand‑100) | — |
 | `--color-bg-footer` | Landing footer ground | `#E7DDD0` (sand‑200) | — |
-| `--color-paper` | Tickets, menus, checks, placemat: "paper" objects | `#FFFDF8` | — |
+| `--color-paper` | Tickets, menus, checks: "paper" objects | `#FFFDF8` | — |
 | `--color-surface` | Card / panel | `#FFFFFF` | `#FFFFFF` |
 | `--color-surface-subtle` | Zebra rows, inset panels | `#F4EEE6` | `#FAFAF9` |
 | `--color-border` | Hairline borders / dividers | `#E7DDD0` | `#E7E5E4` |
@@ -89,7 +89,7 @@ scroll listener in `public/assets/js/landing.js`.
 | 200 | `#FED7AA` | — | — | subtle borders on tint |
 | 300 | `#FDBA74` | — | — | decorative |
 | 400 | `#FB923C` | — | — | decorative / charts |
-| **500** | **`#F97216`** | 2.9:1 ❌ | 2.9:1 ❌ | **brand mark, focus ring, large graphics only** (tent cards, status dots) |
+| **500** | **`#F97216`** | 2.9:1 ❌ | 2.9:1 ❌ | **brand mark, focus ring, large graphics only** (status dots) |
 | 600 | `#EA580C` | ~3.3:1 ⚠️ | ~3.3:1 ⚠️ | large UI graphics; not body text |
 | **700** | **`#C2410C`** | 5.2:1 ✅ | 5.2:1 ✅ | **button fills (white label), links, italic accent words in headings, eyebrows** |
 | **800** | **`#9A3412`** | 7.3:1 ✅ | 7.3:1 ✅ | **hover/pressed, high‑emphasis orange text** |
@@ -148,8 +148,7 @@ contrast comes from type and rules, never from inverting a block:
 | Trust strip + how it works | `sand‑100 #F4EEE6` | `sand` |
 | Features (the three pillars) | `cream #FBF8F4` | `cream` |
 | The dashboard (tabs + screenshots) | `brand‑50 #FFF7ED` | `peach` |
-| Guest experience | `cream` | `cream` |
-| Live demo placemat | gingham: `cream` with `brand‑500 @ 13%` stripes, 64px grid | — |
+| Add-on modules (guest phones + back-office windows) | `cream` | `cream` |
 | FAQ | `sand‑100` | `sand` |
 | Closing CTA | `brand‑100 #FFEDD5` | `apricot` |
 | Footer | `sand‑200 #E7DDD0` | — |
@@ -184,7 +183,7 @@ Google Fonts request:
 - Default: no shadow. Sections are separated by their grounds; lists by
   hairlines (`sand‑200`/`sand‑300`); a section's structure by a 1px `ink`
   rule (the features' double rule, the FAQ's first rule).
-- `paper` objects (tickets, table tents, the placemat) sit on the page with a
+- `paper` objects (tickets, checks) sit on the page with a
   drop shadow: `filter: drop-shadow(0 10px 10px rgba(28,23,20,.2))`, or
   `0 18px 18px rgba(28,23,20,.22)` for the larger how‑it‑works pieces.
 - Device frames: tablet `0 30px 50px -28px rgba(28,23,20,.45)`, phone
@@ -236,8 +235,8 @@ check uses success text `#15803D`. `LISTO` / `NUEVO` on tickets use `brand‑700
 | `xl` | `1rem` | cards (app) |
 | `full` | `9999px` | pills, badges; **the only radius on landing buttons** |
 
-Landing specifics: `paper` objects are **square** (tickets, tents, the
-placemat, menus); device frames use their own radii (tablet bezel `26px`,
+Landing specifics: `paper` objects are **square** (tickets, checks,
+menus); device frames use their own radii (tablet bezel `26px`,
 phone bezel `30px`, screenshot window `10px`); the mobile nav sheet and
 language menu use `0.5rem`. The old `2xl`/`3xl`/`4xl` marketing‑card radii are
 retired with the cards.

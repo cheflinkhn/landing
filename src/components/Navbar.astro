@@ -12,6 +12,7 @@ const t = {
     features: 'Características',
     howItWorks: 'Cómo funciona',
     screenshots: 'Míralo en acción',
+    modules: 'Módulos',
     pricing: 'Precios',
     faq: 'Preguntas frecuentes',
     demo: 'Agendar demo',
@@ -22,6 +23,7 @@ const t = {
     features: 'Features',
     howItWorks: 'How it works',
     screenshots: 'See it in action',
+    modules: 'Modules',
     pricing: 'Pricing',
     faq: 'FAQ',
     demo: 'Book a demo',
@@ -44,6 +46,8 @@ const esHref = `/es/${pageSlug[currentPage]}`;
 const enHref = `/en/${pageSlug[currentPage]}`;
 
 const link = 'text-current opacity-75 transition-opacity hover:opacity-100';
+// The Spanish labels run longer: between lg and xl the FAQ link (also in the footer) gives way so the row fits.
+const faqLink = lang === 'es' ? `hidden xl:inline ${link}` : link;
 ---
 
 <!-- The header takes the ground of the section under it (landing.js sets data-tone). -->
@@ -58,15 +62,16 @@ const link = 'text-current opacity-75 transition-opacity hover:opacity-100';
       <span class="font-display text-[21px] font-semibold tracking-tight">{APP_NAME}</span>
     </a>
 
-    <div class="hidden items-center gap-9 text-sm font-medium md:flex">
+    <div class="hidden items-center gap-6 whitespace-nowrap text-sm font-medium lg:flex xl:gap-9">
       <a href={`${homePath}#how-it-works`} class={link}>{t.howItWorks}</a>
       <a href={`${homePath}#features`} class={link}>{t.features}</a>
       <a href={`${homePath}#screenshots`} class={link}>{t.screenshots}</a>
+      <a href={`${homePath}#modules`} class={link}>{t.modules}</a>
       <a href={`${homePath}#pricing`} class={`hidden ${link}`}>{t.pricing}</a>
-      <a href={`${homePath}#faq`} class={link}>{t.faq}</a>
+      <a href={`${homePath}#faq`} class={faqLink}>{t.faq}</a>
     </div>
 
-    <div class="hidden items-center gap-6 text-sm font-medium md:flex">
+    <div class="hidden items-center gap-6 whitespace-nowrap text-sm font-medium lg:flex">
       <!-- Language toggle -->
       <div class="relative" data-lang-dropdown>
         <button
@@ -100,7 +105,7 @@ const link = 'text-current opacity-75 transition-opacity hover:opacity-100';
 
     <button
       type="button"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand-300 text-current md:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand-300 text-current lg:hidden"
       aria-label={t.openNav}
       data-mobile-toggle
     >
@@ -110,12 +115,13 @@ const link = 'text-current opacity-75 transition-opacity hover:opacity-100';
     </button>
   </nav>
 
-  <div class="mx-auto hidden max-w-7xl px-4 pb-4 sm:px-6 md:hidden" data-mobile-menu>
+  <div class="mx-auto hidden max-w-7xl px-4 pb-4 sm:px-6 lg:hidden" data-mobile-menu>
     <div class="border border-ink bg-paper p-4 text-ink shadow-soft">
       <div class="flex flex-col text-sm font-medium">
         <a href={`${homePath}#how-it-works`} class="border-b border-sand-200 px-1 py-3">{t.howItWorks}</a>
         <a href={`${homePath}#features`} class="border-b border-sand-200 px-1 py-3">{t.features}</a>
         <a href={`${homePath}#screenshots`} class="border-b border-sand-200 px-1 py-3">{t.screenshots}</a>
+        <a href={`${homePath}#modules`} class="border-b border-sand-200 px-1 py-3">{t.modules}</a>
         <a href={`${homePath}#pricing`} class="hidden border-b border-sand-200 px-1 py-3">{t.pricing}</a>
         <a href={`${homePath}#faq`} class="border-b border-sand-200 px-1 py-3">{t.faq}</a>
         <div class="flex gap-5 px-1 pt-3 text-sand-600">
