@@ -15,13 +15,13 @@
 
 ## Product summary
 
-The base product covers a full service flow:
+The base plan covers a full service flow:
 
 1. A server opens the table's tab and enters the order on a phone, tablet or computer, with each dish's modifiers and notes.
 2. Orders arrive instantly on the Kitchen Display System. Kitchen staff and servers see every ticket and its status in real time, and chits can print by themselves on the kitchen printer.
 3. Orders are grouped into table tabs. Staff apply discounts, taxes, service charges and tips, take payment, issue a tax-compliant invoice, and sales reports and closures are ready without re-typing anything.
 
-**Included in the base:** Floor: orders taken by staff, table tabs and payments, floor view. Kitchen: Kitchen Display System (KDS), automatic kitchen chit printing (chits print by themselves on the venue's network receipt printer when an order is sent; cancelled items print a cancellation slip), menu management from one main catalog with per-venue prices and availability, modifier groups. Back office: invoicing, closures and sales reports, staff roles and permissions, multiple venues per account, a public page for the business (each venue's photos, opening hours, map and phone, plus its menu to read without ordering; listed for search engines, and linking to online ordering and reservations when the business has those modules), localized currency and tax configuration.
+**Included in the base plan:** Floor: orders taken by staff, table tabs and payments, floor view. Kitchen: Kitchen Display System (KDS), automatic kitchen chit printing (chits print by themselves on the venue's network receipt printer when an order is sent; cancelled items print a cancellation slip), menu management from one main catalog with per-venue prices and availability, modifier groups. Back office: invoicing, closures and sales reports, staff roles and permissions, multiple venues per account, a public page for the business (each venue's photos, opening hours, map and phone, plus its menu to read without ordering; listed for search engines, and linking to online ordering and reservations when the business has those modules), localized currency and tax configuration.
 
 **Add-on modules (optional):**
 
@@ -33,9 +33,9 @@ The base product covers a full service flow:
 
 ## Pricing
 
-Cheflink is sold as one base subscription plus optional add-on modules, billed monthly. There are no tiered plans.
+Cheflink is sold as one base plan plus optional add-on modules, billed monthly. There are no tiered plans.
 
-- **Base:** everything a restaurant needs to run service, take payment, invoice and close the day: floor view and table tabs, orders taken by staff, Kitchen Display System with printed chits, payments, invoicing, closures and reports, and a public page for the business with its menu to read, with unlimited users, tables and menu items.
+- **Base plan:** everything a restaurant needs to run service, take payment, invoice and close the day: floor view and table tabs, orders taken by staff, Kitchen Display System with printed chits, payments, invoicing, closures and reports, and a public page for the business with its menu to read, with unlimited users, tables and menu items.
 - **Add-on modules:** QR ordering; online ordering and delivery; reservations; inventory (stock, recipes, waste and warehouses); CRM (customer database, loyalty, campaigns and guest reviews).
 - **Additional venues:** run under the same account for an extra cost per venue.
 

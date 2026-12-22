@@ -23,7 +23,7 @@ const softwareSchema = {
 const faq = [
   [`Does ${APP_NAME} replace my POS?`, `You can run ${APP_NAME} alongside your current point-of-sale system, or connect a digital payments provider to charge guests directly from the system.`],
   ['Do I need specific hardware?', `No. Everyone on your staff can use ${APP_NAME} from any device: computers, tablets and smartphones.`],
-  ['What does the base include, and what are the modules?', 'The base subscription has everything a restaurant needs to run service, take payment, invoice and close the day: floor view, table tabs, orders taken by your staff, kitchen display, invoicing, closures and reports. The add-on modules (QR ordering, online ordering and delivery, reservations, inventory and CRM) are optional: you add only the ones you use, when you need them.'],
+  ['What does the base plan include, and what are the modules?', 'The base plan has everything a restaurant needs to run service, take payment, invoice and close the day: floor view, table tabs, orders taken by your staff, kitchen display, invoicing, closures and reports. The add-on modules (QR ordering, online ordering and delivery, reservations, inventory and CRM) are optional: you add only the ones you use, when you need them.'],
   ['Can orders print in the kitchen automatically?', `Yes. If your kitchen works from paper, chits print by themselves on the kitchen printer the moment an order is sent, with no one tapping print. It works with a receipt printer connected to your venue's network. You can also print chits by hand from the browser, on any printer.`],
   [`Can I use ${APP_NAME} across several locations?`, 'Yes. You can run all your locations under one account, and each additional venue is added to your subscription for an extra cost.'],
   ['Can each venue have a different menu?', 'Yes. You keep one main catalog with all your dishes, and each venue builds its own menu from it: it picks what it offers, with its own prices and availability, without re-entering anything.'],
@@ -40,7 +40,7 @@ const faqSchema = {
 };
 
 // The features as three pillars: the three places in a restaurant that have to
-// talk to each other. Only what the base subscription includes goes here; the
+// talk to each other. Only what the base plan includes goes here; the
 // add-on modules have their own section below.
 const pillars = [
   { name: 'Floor', where: 'Where guests are served', items: [
@@ -64,7 +64,7 @@ const pillars = [
 ];
 
 // The add-on modules: each one is an optional area of the product that sits on
-// top of the base. No prices. The first four are shown with what the guest
+// top of the base plan. No prices. The first four are shown with what the guest
 // sees on their phone; inventory, with its dashboard view.
 const guestModules = [
   { where: 'At the table', name: 'QR ordering', file: '06-consumer-menu.webp', height: 2532, demo: true,
@@ -103,19 +103,27 @@ const officeModules = [{
   ],
 }];
 
-const panelTabs = [
-  { id: 'kpis', label: 'KPIs' },
-  { id: 'revenue', label: 'Revenue' },
-  { id: 'topsellers', label: 'Top sellers' },
-  { id: 'menu', label: 'Menu management' },
-  { id: 'orders', label: 'Orders' },
-  { id: 'kitchen', label: 'Kitchen (KDS)' },
-  { id: 'floor', label: 'Floor view' },
-  { id: 'reservations', label: 'Reservations' },
-  { id: 'inventory', label: 'Inventory' },
-  { id: 'zreport', label: 'Z Reports' },
-  { id: 'staff', label: 'Staff' },
-  { id: 'reports', label: 'Reports' },
+// The dashboard views, grouped by the part of the day they belong to. Every one
+// is on screen at once, so nothing has to be scrolled into view.
+const panelGroups = [
+  { label: 'Service', tabs: [
+    { id: 'kitchen', label: 'Kitchen (KDS)' },
+    { id: 'orders', label: 'Orders' },
+    { id: 'floor', label: 'Floor view' },
+    { id: 'reservations', label: 'Reservations' },
+  ] },
+  { label: 'Sales', tabs: [
+    { id: 'kpis', label: 'KPIs' },
+    { id: 'revenue', label: 'Revenue' },
+    { id: 'topsellers', label: 'Top sellers' },
+    { id: 'zreport', label: 'Z Reports' },
+    { id: 'reports', label: 'Reports' },
+  ] },
+  { label: 'Back office', tabs: [
+    { id: 'menu', label: 'Menu management' },
+    { id: 'inventory', label: 'Inventory' },
+    { id: 'staff', label: 'Staff' },
+  ] },
 ];
 const defaultTab = 'kitchen';
 // App screenshots captured in this page's language (scripts/pull-screenshots.sh).
@@ -281,7 +289,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
       </section>
 
       <!-- THE DASHBOARD: the backoffice, view by view -->
-      <section id="screenshots" class="relative scroll-mt-24 overflow-hidden bg-brand-50" data-tone="peach">
+      <section id="screenshots" class="scroll-mt-24 bg-brand-50" data-tone="peach">
         <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div class="max-w-2xl">
             <span class={`${eyebrow} text-brand-700`}>The dashboard</span>
@@ -289,27 +297,30 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
             <p class="mt-4 text-lg leading-8 text-sand-600">A look at what you and your team see every day.</p>
           </div>
 
-          <div class="mt-9 lg:max-w-[980px]" data-tabs>
-            <div class="relative -mx-4 sm:mx-0">
-              <div class="no-scrollbar flex gap-8 overflow-x-auto scroll-smooth border-b border-sand-300 px-4 text-[15px] font-medium motion-reduce:scroll-auto sm:px-0" role="tablist" aria-label="Dashboard views">
-                {panelTabs.map((tab) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    id={`tab-${tab.id}`}
-                    aria-selected={tab.id === defaultTab ? 'true' : 'false'}
-                    aria-controls={`panel-${tab.id}`}
-                    tabindex={tab.id === defaultTab ? 0 : -1}
-                    class="-mb-px inline-flex h-12 shrink-0 items-center whitespace-nowrap border-b-2 border-transparent text-sand-600 transition-colors hover:text-ink aria-selected:border-brand-700 aria-selected:font-semibold aria-selected:text-ink"
-                  >{tab.label}</button>
-                ))}
-              </div>
-              {/* Scroll arrows: landing.js shows each one only while tabs are hidden on that side. */}
-              <button type="button" data-tabs-prev hidden tabindex="-1" aria-hidden="true" class="absolute bottom-px left-0 top-0 flex w-16 items-center justify-start bg-gradient-to-r from-brand-50 from-45% to-transparent px-2 text-sand-700 hover:text-ink sm:px-0 [&[hidden]]:hidden"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button type="button" data-tabs-next hidden tabindex="-1" aria-hidden="true" class="absolute bottom-px right-0 top-0 flex w-16 items-center justify-end bg-gradient-to-l from-brand-50 from-45% to-transparent px-2 text-sand-700 hover:text-ink sm:px-0 [&[hidden]]:hidden"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="mt-9 lg:max-w-[980px] xl:grid xl:max-w-none xl:grid-cols-[13rem_minmax(0,1fr)] xl:items-start xl:gap-10" data-tabs>
+            <div class="space-y-4 sm:space-y-2.5 xl:space-y-6" role="tablist" aria-label="Dashboard views">
+              {panelGroups.map((group) => (
+                <div class="sm:flex sm:items-start sm:gap-3 xl:block" role="presentation">
+                  {/* The tabs name themselves, so the group label is for the eye only. */}
+                  <span class={`${eyebrow} block shrink-0 text-sand-600 sm:w-32 sm:leading-10 xl:w-auto xl:leading-4`} aria-hidden="true">{group.label}</span>
+                  <div class="mt-2 flex flex-wrap gap-2 sm:mt-0 xl:mt-3 xl:flex-col xl:flex-nowrap" role="presentation">
+                    {group.tabs.map((tab) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        id={`tab-${tab.id}`}
+                        aria-selected={tab.id === defaultTab ? 'true' : 'false'}
+                        aria-controls={`panel-${tab.id}`}
+                        tabindex={tab.id === defaultTab ? 0 : -1}
+                        class="inline-flex h-10 items-center whitespace-nowrap rounded-full xl:flex xl:h-9 xl:w-full border border-sand-300 bg-white px-4 text-sm font-medium text-sand-700 shadow-[0_2px_0_#D4C5B2] transition-colors hover:border-sand-400 hover:text-ink aria-selected:translate-y-0.5 aria-selected:border-brand-700 aria-selected:bg-brand-700 aria-selected:text-white aria-selected:shadow-none"
+                      >{tab.label}</button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
 
-            <div class="relative mt-8">
+            <div class="relative mt-8 xl:mt-0">
               <div id="panel-kpis" role="tabpanel" aria-labelledby="tab-kpis" hidden={defaultTab !== 'kpis'}><AppFrame variant="window" crop={false}><img src={`${shots}/03-performance-kpis.webp`} alt="Performance page in Cheflink: period, filters and the KPI row" width="1856" height="1636" loading="lazy" /></AppFrame></div>
               <div id="panel-revenue" role="tabpanel" aria-labelledby="tab-revenue" hidden={defaultTab !== 'revenue'}><AppFrame variant="window" crop={false}><img src={`${shots}/17-performance-revenue.webp`} alt="Revenue trend over the period in Cheflink" width="1856" height="782" loading="lazy" /></AppFrame></div>
               <div id="panel-topsellers" role="tabpanel" aria-labelledby="tab-topsellers" hidden={defaultTab !== 'topsellers'}><AppFrame variant="window" crop={false}><img src={`${shots}/18-performance-top-sellers.webp`} alt="Top-selling items ranked by revenue beside peak hours in Cheflink" width="1856" height="950" loading="lazy" /></AppFrame></div>
@@ -325,21 +336,46 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="absolute bottom-16 right-[max(1rem,calc((100vw-80rem)/2+2rem))] hidden w-[250px] xl:block">
-          <div class="mb-3 ml-8 -rotate-3 font-hand text-[22px] leading-none text-sand-700" aria-hidden="true">Your public page<svg class="ml-10 mt-1 h-[58px] w-[40px]" viewBox="0 0 40 58" fill="none"><path d="M6 3c16 8 22 24 18 48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 41l10 11 9-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <PhoneFrame tilt={3}><img src={`${shots}/20-public-page.webp`} alt="A restaurant's public page in Cheflink: photos, hours and a way into the menu" width="1170" height="5706" loading="lazy" /></PhoneFrame>
+      <!-- THE PUBLIC PAGE: the restaurant's own page, part of the base plan -->
+      <section id="public-page" class="scroll-mt-24 bg-sand-100" data-tone="sand">
+        <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:py-28">
+          <div class="lg:col-span-5 lg:pr-8">
+            <span class={`${eyebrow} text-brand-700`}>Your public page</span>
+            <h2 class={`mt-4 ${h2}`}>A page of your own, <em>ready to share</em></h2>
+            <p class="mt-4 text-lg leading-8 text-sand-600">Your restaurant's own page for your social profiles, your map listing and search engines. It is part of the base plan.</p>
+            <ul class="mt-8 flex flex-col">
+              {[
+                  ['Hours and open-now status', "Today's hours up top and the whole week below."],
+                  ['The menu to read', 'Your dishes with their photos and prices.'],
+                  ['Map, directions and call', 'Where to find you, with a button for directions and another to call.'],
+                  ['Order and reserve', 'With the online ordering and reservations modules, guests order and book from this same page.'],
+              ].map(([title, body]) => (
+                <li class="border-t border-sand-300 py-3.5">
+                  <span class="block text-[15px] font-semibold">{title}</span>
+                  <span class="mt-1 block text-sm leading-6 text-sand-600">{body}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* One capture, twice: where the page starts and where it ends. */}
+          <div class="flex items-start justify-center gap-4 sm:gap-8 lg:col-span-7 lg:justify-end lg:pr-6">
+            <PhoneFrame tilt={-2} class="w-full max-w-[250px]"><img src={`${shots}/20-public-page.webp`} alt="A restaurant's public page in Cheflink: cover photo, today's hours and a way into the menu" width="1170" height="5706" loading="lazy" /></PhoneFrame>
+            <PhoneFrame tilt={2} crop="bottom" class="mt-12 w-full max-w-[250px] sm:mt-20"><img src={`${shots}/20-public-page.webp`} alt="The end of the same page: the week's opening hours, the map, the phone number and directions" width="1170" height="5706" loading="lazy" /></PhoneFrame>
+          </div>
         </div>
       </section>
 
-      <!-- ADD-ON MODULES: what sits on top of the base, with no prices -->
+      <!-- ADD-ON MODULES: what sits on top of the base plan, with no prices -->
       <section id="modules" class="scroll-mt-24 bg-cream" data-tone="cream">
         <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div class="max-w-2xl">
             <span class={`${eyebrow} text-brand-700`}>Add-on modules</span>
             <h2 class={`mt-4 ${h2}`}>Add only <em>what you use</em></h2>
             <p class="mt-4 text-lg leading-8 text-sand-600">
-              The base covers a full service. Each module is one more area of the product, optional, that switches on over the same system when your restaurant needs it.
+              The base plan covers a full service. Each module is one more area of the product, optional, that switches on over the same system when your restaurant needs it.
             </p>
           </div>
 
@@ -389,7 +425,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
           ))}
 
           <div class="mt-14 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink pt-4">
-            <span class="font-display text-base italic text-sand-600">Each module sits on top of the base, when you need it.</span>
+            <span class="font-display text-base italic text-sand-600">Each module sits on top of the base plan, when you need it.</span>
             <a href="/en/demo/" class="text-sm font-semibold text-brand-700 underline decoration-[1.5px] underline-offset-4 hover:text-brand-800">Book a demo and we'll see which ones fit</a>
           </div>
         </div>
