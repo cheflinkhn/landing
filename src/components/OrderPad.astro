@@ -1,0 +1,53 @@
+---
+// A server's order on a tablet's screen: the table, the dishes with their
+// quantities, one note under the dish it belongs to, and the button that sends
+// it. An illustration, like the tickets beside it: a simplification of the
+// app's order builder, not a capture of it, so the same order can be read at
+// 300px wide and followed into the ticket and the check. Goes inside
+// <AppFrame variant="tablet">; it shows nothing the app does not have.
+interface Line { qty: number; name: string; note?: string }
+interface Props {
+  table: string;
+  count: string;  // how many dishes the order holds, in words: "4 dishes"
+  lines: Line[];
+  send: string;   // the send button's label: "Send 4 to kitchen"
+  class?: string;
+}
+const { table, count, lines, send, class: className = '' } = Astro.props;
+---
+
+<div class={`flex flex-col bg-white px-3.5 pb-3.5 pt-3 font-sans text-ink ${className}`}>
+  <div class="flex items-center justify-between gap-2">
+    <span class="inline-flex h-7 items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 text-[13px] font-semibold text-brand-800">
+      {/* Lucide utensils */}
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      {table}
+    </span>
+    <span class="text-xs text-sand-600">{count}</span>
+  </div>
+
+  <ul class="mt-2 divide-y divide-sand-200 border-y border-sand-200">
+    {lines.map((line) => (
+      <li class="py-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate text-[13px] font-medium">{line.name}</span>
+          <span class="inline-flex h-6 shrink-0 items-center gap-2 rounded-md px-2 text-xs tabular-nums ring-1 ring-inset ring-sand-300" aria-hidden="true">
+            <span class="text-sand-500">−</span>
+            <span class="font-semibold">{line.qty}</span>
+            <span class="text-sand-500">+</span>
+          </span>
+          <span class="sr-only">× {line.qty}</span>
+        </div>
+        {line.note && (
+          <div class="flex items-center gap-1 text-xs text-brand-700">
+            {/* Lucide pencil */}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+            {line.note}
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-3 flex h-8 items-center justify-center rounded-lg bg-brand-700 text-[13px] font-semibold text-white">{send}</div>
+</div>

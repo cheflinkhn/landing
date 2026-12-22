@@ -36,7 +36,7 @@ LANGUAGES=(en es)
 # The screenshots the site references, by their original generated names.
 FILES=(
   01-kds-board.webp
-  02-kds-floor.webp
+  02-staff-order.webp
   03-performance-kpis.webp
   04-backoffice-menu.webp
   05-backoffice-inventory.webp

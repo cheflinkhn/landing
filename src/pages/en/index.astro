@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import Ticket from '../../components/Ticket.astro';
+import OrderPad from '../../components/OrderPad.astro';
 import StreetScene from '../../components/StreetScene.astro';
 import AppFrame from '../../components/AppFrame.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
@@ -107,6 +108,7 @@ const panelTabs = [
   { id: 'revenue', label: 'Revenue' },
   { id: 'topsellers', label: 'Top sellers' },
   { id: 'menu', label: 'Menu management' },
+  { id: 'orders', label: 'Orders' },
   { id: 'kitchen', label: 'Kitchen (KDS)' },
   { id: 'floor', label: 'Floor view' },
   { id: 'reservations', label: 'Reservations' },
@@ -208,10 +210,8 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
             <div class="relative flex flex-col gap-7">
               <div class="flex h-[300px] items-center pl-4 md:h-[330px]">
                 <AppFrame variant="tablet" tilt={-3} class="w-full max-w-[300px]">
-                  {/* The floor plan alone: the full floor-view capture, cropped to its table map. */}
-                  <div class="aspect-[3/2] overflow-hidden">
-                    <img src={`${shots}/02-kds-floor.webp`} alt="Floor plan in Cheflink, with the occupied tables highlighted" width="2560" height="1600" loading="lazy" class="max-w-none" style="width: 191.6%; margin: -47.2% 0 0 -69.9%" />
-                  </div>
+                  {/* An illustration like the two tickets, and the same order as theirs: the real order builder is the Orders tab of the dashboard section. */}
+                  <OrderPad table="Table 07" count="4 dishes" lines={[{ qty: 2, name: 'Burger', note: 'no onions' }, { qty: 1, name: 'Truffle fries' }, { qty: 1, name: 'Lemonade' }]} send="Send 4 to kitchen" />
                 </AppFrame>
               </div>
               <div class="flex max-w-[350px] flex-col gap-2">
@@ -314,6 +314,7 @@ const btnLink = 'inline-flex min-h-[44px] items-center font-semibold underline d
               <div id="panel-revenue" role="tabpanel" aria-labelledby="tab-revenue" hidden={defaultTab !== 'revenue'}><AppFrame variant="window" crop={false}><img src={`${shots}/17-performance-revenue.webp`} alt="Revenue trend over the period in Cheflink" width="1856" height="782" loading="lazy" /></AppFrame></div>
               <div id="panel-topsellers" role="tabpanel" aria-labelledby="tab-topsellers" hidden={defaultTab !== 'topsellers'}><AppFrame variant="window" crop={false}><img src={`${shots}/18-performance-top-sellers.webp`} alt="Top-selling items ranked by revenue beside peak hours in Cheflink" width="1856" height="950" loading="lazy" /></AppFrame></div>
               <div id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" hidden={defaultTab !== 'menu'}><AppFrame variant="window"><img src={`${shots}/04-backoffice-menu.webp`} alt="Menu management in Cheflink" width="2560" height="1600" loading="lazy" /></AppFrame></div>
+              <div id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden={defaultTab !== 'orders'}><AppFrame variant="window"><img src={`${shots}/02-staff-order.webp`} alt="Taking a table's order in Cheflink: the menu with the dishes tapped in, beside the order ready to send to the kitchen" width="2560" height="1600" loading="lazy" /></AppFrame></div>
               <div id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden={defaultTab !== 'kitchen'}><AppFrame variant="window"><img src={`${shots}/01-kds-board.webp`} alt="Cheflink Kitchen Display System" width="2560" height="1600" loading="eager" /></AppFrame></div>
               <div id="panel-floor" role="tabpanel" aria-labelledby="tab-floor" hidden={defaultTab !== 'floor'}><AppFrame variant="window"><img src={`${shots}/13-kds-tables.webp`} alt="Floor view in Cheflink" width="2560" height="1600" loading="lazy" /></AppFrame></div>
               <div id="panel-reservations" role="tabpanel" aria-labelledby="tab-reservations" hidden={defaultTab !== 'reservations'}><AppFrame variant="window"><img src={`${shots}/19-reservations.webp`} alt="Today's reservations in Cheflink, each with its time, party size, table and status" width="2560" height="2288" loading="lazy" /></AppFrame></div>
